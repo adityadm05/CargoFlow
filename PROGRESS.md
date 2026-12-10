@@ -41,7 +41,15 @@ No application builds or tests executed yet. Environment commands only. Do not i
 
 ## Version control
 
-Repository URL: pending. Branch: pending initialization (`main` intended). Latest commit: none. Last successful push: none.
+Repository URL: https://github.com/adityadm05/CargoFlow (private, creation confirmed by GitHub). Branch: main. Foundation commit: 15533dc. Initial push succeeded and set upstream origin/main.
+
+## Core implementation milestone (in progress)
+
+.NET 10.0.405 installed in ignored .tools/dotnet. Angular 20 scaffold and dependencies installed. Entities, SQL constraints, DTOs, shipment commands, alerts, projections, seed and REST controllers written; compilation pending. Swagger conflict identified and template OpenAPI package removed to use Swashbuckle consistently.
+
+LocalDB MSI signature verified as Microsoft; installation failed with 1603 because Windows administrator membership is required. User asked to install .tools/SqlLocalDB.msi as administrator or configure an existing SQL Server. No database substitution. Database-dependent tests remain blocked until this is available.
+
+Map provider: OpenFreeMap (https://openfreemap.org/) terms reviewed 2026-12-10: free public instance, commercial use allowed, no API key; attribution required and no SLA. Preserve MapLibre attribution. No hosting selected.
 
 ## Known limitations and deployment readiness
 
@@ -50,3 +58,12 @@ No SQL Server runtime, backend SDK installation pending, no repository created, 
 ## Next action
 
 Finish tool installation and implement the persisted core workflow before polishing the frontend.
+
+## Validation milestone
+
+- Backend build succeeded. Initial xUnit run: 16 passed, 4 SQL integration tests explicitly skipped, 0 failed. Four test-source warnings subsequently corrected; rerun pending.
+- Angular production build succeeded: 401.90 kB initial raw bundle, approximately 100.41 kB transfer. Map and charts are lazy chunks. Fixed MapLibre named-export import after first build failed.
+- Frontend includes lazy dashboard/analytics, shipment forms and drawers, equipment controls, customers, vessels/voyages, tracking and alert actions. All operational values come from API calls; no frontend mock dataset.
+- Docker Desktop started successfully. Real SQL Server 2022 Developer image downloading; localhost-only 14339 binding, persistent cargoflow-sql-data volume, generated credential only in ignored .tools/local-env.ps1. This removes the LocalDB administrator prerequisite for development. Developer edition is not for production hosting.
+- SQL migration InitialOperations generated. Allocation uniqueness and rowversion are in the migration. Database integration execution pending container readiness.
+- Browser UI inspection and deployed acceptance not yet performed. Dialog keyboard/focus handling added.
