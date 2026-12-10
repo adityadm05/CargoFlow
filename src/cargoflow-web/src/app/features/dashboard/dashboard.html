@@ -1,0 +1,259 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">{{ analytics ? 'INTELLIGENCE' : 'OPERATIONS OVERVIEW' }}</div>
+    <h1>{{ analytics ? 'A clearer view of performance.' : 'Your cargo. In perspective.' }}</h1>
+    <p>
+      {{
+        analytics
+          ? 'Operational trends, equipment utilization and voyage reliability.'
+          : 'A connected view of shipments, equipment and the journeys in between.'
+      }}
+    </p>
+  </div>
+  <div class="actions">
+    <button (click)="load()" [disabled]="loading()">↻ Refresh</button
+    ><a class="button primary" routerLink="/shipments" [queryParams]="{ create: 1 }"
+      >＋ New shipment</a
+    >
+  </div>
+</div>
+@if (error()) {
+  <div class="error-state">
+    <h3>Operations data is unavailable</h3>
+    <p>{{ error() }}</p>
+    <button (click)="load()">Try again</button>
+  </div>
+} @else if (loading()) {
+  <cf-loading />
+} @else if (data(); as d) {
+  <section class="kpi-grid">
+    <article class="kpi">
+      <div>Total shipments <span>▤</span></div>
+      <strong class="kpi-value"><cf-counter [value]="d.totalShipments" /></strong
+      ><small
+        ><b>{{ d.activeShipments }}</b> active across your network</small
+      >
+    </article>
+    <article class="kpi">
+      <div>Equipment available <span>▦</span></div>
+      <strong class="kpi-value"><cf-counter [value]="d.containersAvailable" /></strong
+      ><small
+        ><b>{{ d.containersAllocated }}</b> containers allocated</small
+      >
+    </article>
+    <article class="kpi">
+      <div>Active voyages <span>⚓</span></div>
+      <strong class="kpi-value"><cf-counter [value]="d.activeVoyages" /></strong
+      ><small>Connected across global trade lanes</small>
+    </article>
+    <article class="kpi attention">
+      <div>Needs attention <span>◷</span></div>
+      <strong class="kpi-value"><cf-counter [value]="d.unresolvedAlerts" /></strong
+      ><small
+        ><b>{{ d.delayedShipments }}</b> shipments currently delayed</small
+      >
+    </article>
+  </section>
+  @if (!analytics) {
+    <section class="overview-grid">
+      <article class="panel network-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Across the oceans</h2>
+            <p>Your voyage network, at a glance</p>
+          </div>
+          <a routerLink="/tracking">Open tracking</a>
+        </div>
+        <cf-tracking-map [voyages]="d.voyages" (selected)="selected.set($event)" />
+        <div class="map-bottom">
+          <span><i class="live-dot"></i> {{ d.activeVoyages }} active voyages</span
+          ><span
+            >{{ d.upcomingArrivals.length }} upcoming arrivals
+            <span class="muted">· Simulated positions</span></span
+          >
+        </div>
+      </article>
+      <article class="panel alerts-preview">
+        <div class="panel-heading">
+          <h2>
+            Attention needed <span class="count">{{ d.unresolvedAlerts }}</span>
+          </h2>
+          <a routerLink="/alerts">View all</a>
+        </div>
+        @for (a of d.alerts; track a.id) {
+          <a class="alert-preview" routerLink="/alerts"
+            ><span class="alert-symbol" [class.critical]="a.severity === 'Critical'">!</span>
+            <div>
+              <h3>{{ a.title }}</h3>
+              <p>{{ a.description }}</p>
+              <small>{{ a.createdAt | date: 'dd MMM, HH:mm' }} · {{ a.severity }}</small>
+            </div></a
+          >
+        } @empty {
+          <div class="empty">All clear. No open alerts.</div>
+        }
+        <div class="panel-foot">Stay ahead of operational exceptions.</div>
+      </article>
+    </section>
+  }
+  <section class="chart-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Shipment activity</h2>
+          <p>Volume by creation month</p>
+        </div>
+        <span class="subtle-chip">LAST 6 MONTHS</span>
+      </div>
+      <cf-chart
+        [option]="activity()"
+        label="Monthly shipment volume and currently delayed shipments"
+      />
+    </article>
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Container utilization</h2>
+          <p>{{ percent() }}% of inventory allocated</p>
+        </div>
+        <span class="teal-text">{{ d.containersAllocated }} in use</span>
+      </div>
+      <cf-chart [option]="utilization()" label="Container inventory by status" />
+    </article>
+    @if (analytics) {
+      <article class="panel">
+        <div class="panel-heading"><h2>Shipment distribution</h2></div>
+        <cf-chart [option]="statuses()" label="Shipments by status" />
+      </article>
+    }
+  </section>
+  @if (analytics) {
+    <section class="panel performance">
+      <h2>Voyage reliability</h2>
+      <div class="kpi-grid">
+        <div>
+          <strong>{{ d.voyagePerformance.onTime }}</strong>
+          <p>ETAs unchanged</p>
+        </div>
+        <div>
+          <strong>{{ d.voyagePerformance.delayed }}</strong>
+          <p>Revised ETAs</p>
+        </div>
+        <div>
+          <strong>{{ d.voyagePerformance.averageDelayHours | number: '1.0-1' }}h</strong>
+          <p>Average ETA change</p>
+        </div>
+      </div>
+      <p class="muted">
+        Delay trends show the current status of each creation cohort, not a historical on-time
+        delivery SLA.
+      </p>
+    </section>
+  }
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Recent shipments</h2>
+        <p>The latest movement in your operations</p>
+      </div>
+      <a routerLink="/shipments">All shipments</a>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Shipment</th>
+            <th>Customer</th>
+            <th>Route</th>
+            <th>Status</th>
+            <th>ETA</th>
+            <th>Equipment</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of d.recentShipments; track s.id) {
+            <tr>
+              <td>
+                <a class="reference" routerLink="/shipments" [queryParams]="{ id: s.id }">{{
+                  s.reference
+                }}</a
+                ><small>{{ s.cargo }}</small>
+              </td>
+              <td>{{ s.customer }}</td>
+              <td>{{ s.origin }} <span class="muted">→</span> {{ s.destination }}</td>
+              <td><cf-status [value]="s.status" /></td>
+              <td>{{ s.eta ? (s.eta | date: 'dd MMM yyyy') : 'Not assigned' }}</td>
+              <td>{{ s.allocatedContainers }} / {{ s.requiredContainers }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty">Create a shipment to get started.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="bottom-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Upcoming arrivals</h2>
+        <a routerLink="/voyages">Voyage schedule</a>
+      </div>
+      @for (v of d.upcomingArrivals; track v.id) {
+        <div class="arrival-row">
+          <span class="ship-tile">⚓</span>
+          <div>
+            <b>{{ v.vessel }}</b
+            ><small>{{ v.origin }} → {{ v.destination }}</small>
+          </div>
+          <div class="right">
+            <b>{{ v.eta | date: 'dd MMM' }}</b
+            ><small>{{ v.reference }}</small>
+          </div>
+        </div>
+      }
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><h2>Operations journal</h2></div>
+      <div class="mini-timeline">
+        @for (a of d.recentActivity.slice(0, 4); track a.id) {
+          <div>
+            <i></i>
+            <p>
+              {{ a.description
+              }}<small>{{ a.shipment }} · {{ a.createdAt | date: 'dd MMM, HH:mm' }}</small>
+            </p>
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+}
+@if (selected(); as v) {
+  <div class="overlay" (click)="selected.set(null)">
+    <section
+      class="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Voyage details"
+      (click)="$event.stopPropagation()"
+    >
+      <button class="close" (click)="selected.set(null)" aria-label="Close">×</button
+      ><span class="eyebrow">SIMULATED VESSEL POSITION</span>
+      <h2>{{ v.vessel }}</h2>
+      <p>{{ v.reference }}</p>
+      <div class="route-display">{{ v.origin }} <span>→</span> {{ v.destination }}</div>
+      <dl>
+        <dt>Estimated arrival</dt>
+        <dd>{{ v.eta | date: 'medium' }}</dd>
+        <dt>Voyage status</dt>
+        <dd><cf-status [value]="v.status" /></dd>
+      </dl>
+      <a class="button primary" routerLink="/tracking" (click)="selected.set(null)"
+        >Explore tracking</a
+      >
+    </section>
+  </div>
+}
+

@@ -15,3 +15,5 @@ coverage/
 playwright-report/
 test-results/
 appsettings.Local.json
+artifacts/
+src/CargoFlow.Api/wwwroot/

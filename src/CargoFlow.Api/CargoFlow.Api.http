@@ -1,6 +1,31 @@
-@CargoFlow.Api_HostAddress = http://localhost:5148
+@baseUrl = http://127.0.0.1:5080
 
-GET {{CargoFlow.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Database health
+GET {{baseUrl}}/health
 
-###
+### Dashboard
+GET {{baseUrl}}/api/dashboard
+
+### Ports (use returned IDs)
+GET {{baseUrl}}/api/ports
+
+### Customers
+GET {{baseUrl}}/api/customers
+
+### Shipments with pagination
+GET {{baseUrl}}/api/shipments?page=1&pageSize=20
+
+### Available origin equipment
+GET {{baseUrl}}/api/containers?status=Available&pageSize=20
+
+### Upcoming bookable voyages
+GET {{baseUrl}}/api/voyages?available=true
+
+### Evaluate operational rules
+POST {{baseUrl}}/api/alerts/evaluate
+Content-Type: application/json
+
+{}
+
+### Alerts
+GET {{baseUrl}}/api/alerts?state=open
