@@ -79,7 +79,7 @@ Deployment inputs (ignored): `.tools/cargoesandgoods.runasp.net-WebDeploy.publis
 # Only for provisioning an empty database or deliberately applying new migrations:
 ./scripts/deploy-monster.ps1 -Apply -InitializeDatabase
 # This check creates synthetic demo records and applies a 12-hour voyage delay:
-./scripts/verify-hosted-workflow.ps1 -BaseUrl http://cargoesandgoods.runasp.net
+./scripts/verify-hosted-workflow.ps1 -BaseUrl https://cargoesandgoods.runasp.net
 ```
 
 The staging directory is reused. For a future release, refresh its application files from a new tested publish output before deploying; retain the generated private web.config or let the deploy script regenerate it. The script deliberately does not delete unknown remote files.
@@ -88,12 +88,17 @@ Public API workflow verified: shipment CF-7E51AC3E0E, voyage assignment, contain
 
 User confirmed submitting the HTTPS/limits support ticket. Browser automation remains unavailable due to a tool initialization error, so hosted visual/map interaction checks require restored browser tooling or manual confirmation. Local visual walkthrough previously passed.
 
-## Deployment acceptance (not yet complete)
+## HTTPS launch verification — 2026-12-11
 
-- Public HTTP URL: **http://cargoesandgoods.runasp.net/**. HTTPS currently resets the connection; activation is pending support.
-- Verify Angular shell/deep routes, API health, database connectivity and map workers.
-- Create a shipment, assign a voyage and container, simulate delay, acknowledge/resolve alerts.
-- Restart the hosted API and confirm the created record, allocation and timeline persist.
-- Verify production runtime config contains no localhost URLs, production Swagger is disabled, SQL credentials are not in frontend assets, and no billing method or paid service was activated.
+Support ticket 12557 confirmed SSL activation. Certificate-validated HTTPS requests succeeded and the full workflow script passed on HTTPS (shipment CF-C92D139B22). IIS now redirects HTTP with 307, preserving methods, paths and queries; ACME renewal paths are excluded. HTTPS shipment allocation and timeline persisted across the configuration recycle. User confirmed the public dashboard and tracking map both work. Automated browser control remains unavailable; the visual result is user-confirmed. Exact traffic/idle limits were not included in support's reply.
+
+## Deployment acceptance
+
+- Public HTTPS URL: **https://cargoesandgoods.runasp.net/**. Validated TLS; HTTP redirects to HTTPS.
+- Passed: Angular shell/deep routes, API health, SQL connectivity, dashboard/analytics and map worker assets.
+- Passed HTTPS API workflow: creation, voyage assignment, container allocation, duplicate rejection, simulated delay, alert acknowledge/resolve and timeline.
+- Passed hosted restart persistence: created shipment, allocation and timeline remain.
+- Runtime config uses same-origin /api without localhost; server web.config returns 404; credentials are excluded from browser assets and Git. No paid service or billing method was activated by deployment.
+- User confirmed hosted dashboard and tracking map both work.
 
 Do not claim launch after a frontend-only upload or before HTTPS and persistence are verified.

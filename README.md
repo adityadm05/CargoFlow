@@ -2,7 +2,7 @@
 
 A maritime operations workspace for NVOCC teams: shipments, container inventory, vessels, voyages, exception management and simulated tracking. CargoFlow complements existing ERP, booking, billing and carrier systems.
 
-**Source:** https://github.com/adityadm05/CargoFlow (private). **Public demo:** http://cargoesandgoods.runasp.net/ — Angular, API and SQL Server deployed on MonsterASP.NET Free. HTTPS activation has been requested; final HTTPS acceptance remains pending. Synthetic demo data only.
+**Source:** https://github.com/adityadm05/CargoFlow (private). **Public demo:** https://cargoesandgoods.runasp.net/ — Angular, API and SQL Server deployed on MonsterASP.NET Free. HTTPS workflow and restart persistence verified; HTTP redirects to HTTPS. User confirmed the hosted dashboard and tracking map work. Synthetic demo data only.
 
 ## Implemented capabilities
 

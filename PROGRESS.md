@@ -4,12 +4,12 @@ Updated 2026-12-11 · Asia/Calcutta. Read this file and inspect Git before conti
 
 ## Current state
 
-Phases 1–4 implemented and locally verified. Phase 5: public deployment in progress. This is a functional synthetic evaluator demo; public launch is NOT complete.
+Phases 1–4 implemented and locally verified. Phase 5: public HTTPS frontend/API/SQL deployed and workflow/persistence verified. User confirmed the hosted dashboard and tracking map work. This is a functional synthetic evaluator demo.
 
 - Product: CargoFlow · cargoes&goods, complementary NVOCC operations platform, not ERP/carrier/billing replacement.
 - Source: https://github.com/adityadm05/CargoFlow (private).
-- Current branch: main. Last verified pushed implementation: 43ffbf9eb25ca9718d2d0f1c86606dcf5e89849d. Deployment scripts and records are being committed next.
-- Public HTTP URL: http://cargoesandgoods.runasp.net/. User-created Free website site116519 and SQL database db86837 are deployed and working. HTTPS activation pending support.
+- Current branch: main. Last verified pushed deployment milestone: 4291419c87b2625ab4692c134e6922f02717ffb0. HTTPS verification milestone is being committed next.
+- Public HTTPS URL: https://cargoesandgoods.runasp.net/. User-created Free website site116519 and SQL database db86837 are deployed and working. Support enabled SSL; certificate validation and HTTPS workflow passed. HTTP redirects with 307.
 - Local published app: http://127.0.0.1:5080 (API and Angular together).
 
 ## Environment and stack
@@ -67,7 +67,7 @@ OpenFreeMap public tiles reviewed 2026-12-10: free commercial use/no API key, at
 
 ## Known limitations
 
-- Public HTTP frontend/API/SQL and hosted persistence verified. HTTPS activation and hosted browser walkthrough are outstanding.
+- Public HTTPS frontend/API/SQL, full API workflow and hosted restart persistence verified. User confirmed hosted dashboard and tracking map work; automated browser control remains unavailable.
 - Unauthenticated synthetic demo: never enter confidential real company data. Employee RBAC/authentication not implemented.
 - Predefined demo sea routes only; no live AIS, carrier API, billing/ERP integration or automatic reset.
 - Map movement is schedule-based plus visual simulation; scheduled voyages remain at origin. Shipments use manual operational milestones.
@@ -82,11 +82,10 @@ Recommended MonsterASP.NET Free: .NET 10/IIS, persistent MSSQL, 1 site/5 GB file
 
 ## Next actions
 
-1. Record and push the hosted deployment milestone; verify origin/main.
-2. Await user's support response for HTTPS activation and exact free traffic/idle limits. User confirmed ticket submitted.
-3. Once HTTPS works, verify certificate/HTTPS API and assets, then enforce HTTPS redirect safely.
-4. Repeat hosted browser walkthrough when browser tooling is available (currently kernel initialization fails), or obtain manual visual confirmation.
-5. Complete final HTTPS acceptance and record limitations accurately; do not report launch complete before those checks.
+1. Record and push HTTPS verification and redirect configuration; verify origin/main.
+2. Hosted dashboard and tracking map visually confirmed by user; no launch-blocking check remains.
+3. Exact free traffic/idle limits remain unanswered by support; SSL activation reply did not specify them. No paid changes authorized.
+4. Maintain the synthetic demo, preserve SQL data and use the documented deployment scripts for future releases.
 
 ## Verified full implementation push
 Commit 43ffbf9eb25ca9718d2d0f1c86606dcf5e89849d on main pushed successfully; git ls-remote confirmed the same SHA on origin/main. Includes Angular UI, SQL integration fixes, migration expansion, publish tooling and deployment documents. Hosting setup is the remaining objective. This handover entry will be included in the next documentation commit.
@@ -107,3 +106,11 @@ User restarted Codex and confirmed continued free-deployment authorization. Brow
 - HTTPS check currently fails with connection reset; no HTTPS completion claim. User confirmed sending provider ticket for free activation and traffic/idle/archive limits and will share response. Browser tool still cannot initialize; public visual interaction not yet verified, previous local walkthrough passed.
 - Added scripts/deploy-monster.ps1 (preview by default, seed off unless InitializeDatabase, preserve remote files, redact credentials) and scripts/verify-hosted-workflow.ps1 (creates synthetic records and delay). Updated README/DEPLOYMENT/hosting evidence.
 - Secrets remain ignored: publishSettings, SQL text, generated deployment web.config. No paid resources or upgrades were activated by this deployment.
+
+## Verified deployment milestone push
+Commit 4291419c87b2625ab4692c134e6922f02717ffb0 on main pushed successfully; git ls-remote verified the identical SHA on origin/main. Includes deployment scripts, credential-safe configuration handling, hosted verification script and deployment documentation. Pending: provider HTTPS activation/limits response, HTTPS redirect and public browser walkthrough. This post-push handover entry will be included in the next documentation milestone.
+
+## HTTPS verification — 2026-12-11
+Support ticket 12557 confirmed SSL enabled. Certificate-validated HTTPS returned 200 for root, shipment/tracking deep links, health, dashboard, analytics, runtime config and map worker. Full hosted-workflow script passed over HTTPS: CF-C92D139B22 creation, voyage assignment, allocation, duplicate 409, exact +12h ETA adjustment, voyage alert acknowledgement/resolution, timeline and route/position data. An IIS HTTPS redirect was deployed in web.config (307 preserves request methods; fixed canonical hostname, query/path preservation, ACME challenge exclusion). Verified HTTP /shipments?status=Draft redirects to the matching HTTPS URL. Shipment allocation and six timeline events persisted across this configuration recycle with seeding disabled. Browser tool still fails before initialization; requested user's dashboard and tracking visual check. Exact traffic/idle limits remain unspecified in support reply.
+
+User confirmed: dashboard and tracking map both work on the public HTTPS website. Public launch acceptance is complete for the synthetic evaluator demo. Numeric traffic/idle quotas remain an operational documentation limitation, not a failed functional check.

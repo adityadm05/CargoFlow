@@ -25,3 +25,7 @@ Sources checked:
 Still to verify in the chosen account: current explicit Free plan, numeric traffic quota, idle timeout, certificate eligibility/activation time, DB connection and migration permissions, backup/export access, no billing method or auto-upgrade, deployed memory usage, API reachability and database survival across application restart.
 
 User authorization received 2026-12-10: proceed with the explicit MonsterASP.NET Free website and SQL Server database, and send the free HTTPS / traffic and idle limits support request. No paid add-ons or payment details authorized.
+
+HTTPS verification update 2026-12-11: support ticket 12557 enabled SSL. Validated HTTPS endpoints and full API workflow; added HTTP-to-HTTPS redirect and reverified SQL persistence after recycle. Canonical URL: https://cargoesandgoods.runasp.net/. Support did not answer numeric traffic or idle limits in that reply. Hosted visual confirmation remains pending browser-tool recovery or user confirmation.
+
+User subsequently confirmed the public HTTPS dashboard and tracking map both work. Functional launch acceptance is complete.

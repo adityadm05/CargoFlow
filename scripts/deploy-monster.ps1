@@ -22,6 +22,19 @@ $environment=$config.CreateElement('environmentVariables')
     [void]$environment.AppendChild($entry)
 }
 [void]$asp.AppendChild($environment)
+# The site's certificate is active. Enforce HTTPS at IIS while preserving ACME renewal requests.
+$server=$config.configuration.location.'system.webServer'
+$rewrite=$server.SelectSingleNode('rewrite')
+if(!$rewrite){$rewrite=$config.CreateElement('rewrite');[void]$server.AppendChild($rewrite)}
+$rules=$rewrite.SelectSingleNode('rules')
+if(!$rules){$rules=$config.CreateElement('rules');[void]$rewrite.AppendChild($rules)}
+$oldRule=$rules.SelectSingleNode("rule[@name='CargoFlow HTTPS']")
+if($oldRule){[void]$rules.RemoveChild($oldRule)}
+$rule=$config.CreateElement('rule')
+$rule.SetAttribute('name','CargoFlow HTTPS')
+$rule.SetAttribute('stopProcessing','true')
+$rule.InnerXml='<match url="(.*)" /><conditions logicalGrouping="MatchAll"><add input="{HTTPS}" pattern="^OFF$" /><add input="{REQUEST_URI}" pattern="^/\.well-known/acme-challenge/" negate="true" /></conditions><action type="Redirect" url="https://cargoesandgoods.runasp.net/{R:1}" appendQueryString="true" redirectType="Temporary" />'
+[void]$rules.PrependChild($rule)
 $config.Save((Join-Path $stage 'web.config'))
 $endpoint='https://'+$profile.publishUrl+':8172/msdeploy.axd?site='+$profile.msdeploySite
 $arguments=@('-verb:sync',('-source:contentPath="'+$stage+'"'),('-dest:contentPath="'+$profile.msdeploySite+'",computerName="'+$endpoint+'",userName="'+$profile.userName+'",password="'+$profile.userPWD+'",authType="Basic",includeAcls="False"'),'-enableRule:DoNotDeleteRule','-enableRule:AppOffline','-disableLink:AppPoolExtension','-disableLink:ContentExtension','-disableLink:CertificateExtension')
