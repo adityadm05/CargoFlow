@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+TestResults/
+.tools/
+.env
+.env.*
+!.env.example
+*.user
+*.log
+.vs/
+coverage/
+playwright-report/
+test-results/
+appsettings.Local.json
