@@ -54,7 +54,7 @@ HTTPS must be enforced by the selected host/reverse proxy after its certificate 
 
 ## Hosting recommendation and approval boundary
 
-See docs/HOSTING-RESEARCH.md. MonsterASP.NET Free is the strongest candidate: native .NET, persistent MSSQL, one free subdomain, no credit card. Its free HTTPS is activated by support after upload, memory is 256 MB, database is 1 GB, no automatic backups and idle shutdown applies. Numeric traffic and idle limits still need provider/account confirmation. No resource has been created; provider selection and account access are pending.
+See docs/HOSTING-RESEARCH.md. MonsterASP.NET Free was approved by the user and selected: native .NET, persistent MSSQL, one free subdomain, no credit card. Its free HTTPS is activated by support after upload, memory is 256 MB, database is 1 GB, no automatic backups and idle shutdown applies. Numeric traffic and idle limits still need provider confirmation. The user created website site116519 and SQL database db86837; CargoFlow is deployed.
 
 After approval:
 
@@ -65,9 +65,32 @@ After approval:
 5. Enforce HTTPS and validate the complete public workflow below.
 6. Export a database backup manually; free plan has no automated backups.
 
+## Actual deployment — 2026-12-11
+
+HTTP demo: http://cargoesandgoods.runasp.net/. The complete Angular/.NET release was uploaded via Web Deploy (120 additions, zero deletions). SQL migrations and synthetic seeding succeeded on the hosted SQL Server. Startup seeding was then disabled by updating IIS environment variables in web.config, recycling the application. Credentials exist only in ignored local files and the hosted server configuration, never in browser assets or Git. The supplied local database connection uses the provider's internal datacenter endpoint and Encrypt=False as documented by the provider; it is not used for public remote SQL access.
+
+Deployment inputs (ignored): `.tools/cargoesandgoods.runasp.net-WebDeploy.publishSettings` and `.tools/monster-sql-connection.txt`. Signed Microsoft Web Deploy 4 client was extracted under `.tools/webdeploy-client` without installing a service. `artifacts/monster-release` is the private deployment staging directory; its web.config contains credentials. Never upload that directory to Git or share it as a downloadable artifact.
+
+```powershell
+# Preview only; no remote changes:
+./scripts/deploy-monster.ps1
+# Upload, preserving remote files not in the package; seeding disabled by default:
+./scripts/deploy-monster.ps1 -Apply
+# Only for provisioning an empty database or deliberately applying new migrations:
+./scripts/deploy-monster.ps1 -Apply -InitializeDatabase
+# This check creates synthetic demo records and applies a 12-hour voyage delay:
+./scripts/verify-hosted-workflow.ps1 -BaseUrl http://cargoesandgoods.runasp.net
+```
+
+The staging directory is reused. For a future release, refresh its application files from a new tested publish output before deploying; retain the generated private web.config or let the deploy script regenerate it. The script deliberately does not delete unknown remote files.
+
+Public API workflow verified: shipment CF-7E51AC3E0E, voyage assignment, container CGFU1000015, duplicate allocation HTTP 409, exact +12h ETA adjustment, generated voyage alert, acknowledgement/resolution and six timeline events. Initial smoke-script assumptions about PowerShell arrays and voyage-level alert association were corrected; these were verification script errors, not API failures.
+
+User confirmed submitting the HTTPS/limits support ticket. Browser automation remains unavailable due to a tool initialization error, so hosted visual/map interaction checks require restored browser tooling or manual confirmation. Local visual walkthrough previously passed.
+
 ## Deployment acceptance (not yet complete)
 
-- Public HTTPS URL: **none yet**.
+- Public HTTP URL: **http://cargoesandgoods.runasp.net/**. HTTPS currently resets the connection; activation is pending support.
 - Verify Angular shell/deep routes, API health, database connectivity and map workers.
 - Create a shipment, assign a voyage and container, simulate delay, acknowledge/resolve alerts.
 - Restart the hosted API and confirm the created record, allocation and timeline persist.

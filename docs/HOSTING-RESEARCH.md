@@ -1,6 +1,6 @@
 # Hosting research · 2026-12-10
 
-No hosting resources have been created. Application and local SQL verification are still in progress. Free-tier evidence is provider documentation, not a deployed acceptance result.
+Deployment update 2026-12-11: user created the Free website site116519 and MSSQL database db86837. Combined app is deployed at http://cargoesandgoods.runasp.net/. Database migration/seed, public API workflow and persistence after an app recycle passed. HTTPS is not active yet; user submitted the support request for activation and exact traffic/idle limits. Full HTTPS/browser acceptance remains outstanding.
 
 | Option | Required stack | Free limits / restrictions | Decision |
 |---|---|---|---|

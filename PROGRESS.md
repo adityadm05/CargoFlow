@@ -1,6 +1,6 @@
 # CargoFlow engineering handover
 
-Updated 2026-12-10 · Asia/Calcutta. Read this file and inspect Git before continuing.
+Updated 2026-12-11 · Asia/Calcutta. Read this file and inspect Git before continuing.
 
 ## Current state
 
@@ -8,8 +8,8 @@ Phases 1–4 implemented and locally verified. Phase 5: public deployment in pro
 
 - Product: CargoFlow · cargoes&goods, complementary NVOCC operations platform, not ERP/carrier/billing replacement.
 - Source: https://github.com/adityadm05/CargoFlow (private).
-- Current branch: main. Last verified pushed implementation: dc41778 (API foundation). Full UI/release milestone is being committed next.
-- Public URL: none. Hosting resources: none created yet.
+- Current branch: main. Last verified pushed implementation: 43ffbf9eb25ca9718d2d0f1c86606dcf5e89849d. Deployment scripts and records are being committed next.
+- Public HTTP URL: http://cargoesandgoods.runasp.net/. User-created Free website site116519 and SQL database db86837 are deployed and working. HTTPS activation pending support.
 - Local published app: http://127.0.0.1:5080 (API and Angular together).
 
 ## Environment and stack
@@ -67,7 +67,7 @@ OpenFreeMap public tiles reviewed 2026-12-10: free commercial use/no API key, at
 
 ## Known limitations
 
-- No public deployment yet. Production-host HTTPS and persistence acceptance are outstanding.
+- Public HTTP frontend/API/SQL and hosted persistence verified. HTTPS activation and hosted browser walkthrough are outstanding.
 - Unauthenticated synthetic demo: never enter confidential real company data. Employee RBAC/authentication not implemented.
 - Predefined demo sea routes only; no live AIS, carrier API, billing/ERP integration or automatic reset.
 - Map movement is schedule-based plus visual simulation; scheduled voyages remain at origin. Shipments use manual operational milestones.
@@ -82,8 +82,28 @@ Recommended MonsterASP.NET Free: .NET 10/IIS, persistent MSSQL, 1 site/5 GB file
 
 ## Next actions
 
-1. Push full tested implementation and record verified commit.
-2. Open MonsterASP.NET account setup; obtain user sign-in/verification when needed.
-3. Create only approved Free resources; configure secrets privately and upload release ZIP.
-4. Apply migrations/seed, disable seed after provisioning, request free HTTPS and exact limits.
-5. Validate public HTTPS frontend/API/SQL, creation/allocation/delay/alerts, and persistence after host restart. Record real public URL only after successful verification.
+1. Record and push the hosted deployment milestone; verify origin/main.
+2. Await user's support response for HTTPS activation and exact free traffic/idle limits. User confirmed ticket submitted.
+3. Once HTTPS works, verify certificate/HTTPS API and assets, then enforce HTTPS redirect safely.
+4. Repeat hosted browser walkthrough when browser tooling is available (currently kernel initialization fails), or obtain manual visual confirmation.
+5. Complete final HTTPS acceptance and record limitations accurately; do not report launch complete before those checks.
+
+## Verified full implementation push
+Commit 43ffbf9eb25ca9718d2d0f1c86606dcf5e89849d on main pushed successfully; git ls-remote confirmed the same SHA on origin/main. Includes Angular UI, SQL integration fixes, migration expansion, publish tooling and deployment documents. Hosting setup is the remaining objective. This handover entry will be included in the next documentation commit.
+
+## Deployment continuation — 2026-12-11
+User confirmed MonsterASP.NET sign-in and reiterated authorization to continue the Free deployment. Browser automation could not initialize: `failed to write kernel assets: The system cannot find the path specified. (os error 3)`. Resetting the browser tool and reconnecting produced the same failure before page access. No hosting resources were created, no configuration changed, and no support request submitted in this attempt. Release ZIP remains available at artifacts/release.zip (31,055,676 bytes). Local git status contains only this progress document modification. Resume by inspecting the signed-in hosting dashboard once browser tooling is available; existing free-resource and HTTPS-request approval remains valid.
+
+## Post-restart deployment retry — 2026-12-11
+User restarted Codex and confirmed continued free-deployment authorization. Browser initialization still fails with the same kernel-assets path error. The supported alternative Computer Use runtime (node_repl + @oai/sky) also fails before initialization with that same error. Both UI access routes are unavailable; this is not a MonsterASP.NET sign-in or permission failure. No hosting changes or support messages occurred. Deployment remains pending UI-tool repair or user-provided hosting deployment configuration stored locally in ignored files (never in chat or Git).
+
+## Hosted deployment milestone — 2026-12-11
+- User supplied a Web Deploy profile and local SQL connection string under ignored .tools. Verified target site116519 and db86837 without displaying credentials.
+- Downloaded Microsoft-signed Web Deploy 4 client and extracted it into .tools/webdeploy-client; no system service installed. First preview failed due to transient DNS, subsequent preview and upload succeeded with TLS certificate validation enabled.
+- Uploaded tested artifacts/release through private artifacts/monster-release staging: 120 additions, zero deletions, 92,765,625 bytes. IIS environment variables configure Production, demo simulation, SQL connection and initial seed. Provider's supplied SQL connection is internal datacenter access (Encrypt=False), never used for remote public SQL.
+- Database migrations and synthetic seed succeeded. Disabled seed in a second deploy (one web.config update); startup configuration change recycled the app. Hosted shipment CF-7E51AC3E0E, its CGFU1000015 allocation and six timeline events survived.
+- Actual public checks: root, /shipments, /tracking, /health, /api/dashboard, /config.json, map worker all HTTP 200; health reports healthy; config uses /api without localhost. /web.config and unknown API route return 404. Underway voyage routes/positions present.
+- Hosted synthetic workflow passed: create shipment, assign voyage, allocate container, reject duplicate with 409, +12h ETA adjustment, voyage alert generation, acknowledgement and resolution, timeline persistence. The verification script's initial array and alert-association assumptions were corrected; no application change was required.
+- HTTPS check currently fails with connection reset; no HTTPS completion claim. User confirmed sending provider ticket for free activation and traffic/idle/archive limits and will share response. Browser tool still cannot initialize; public visual interaction not yet verified, previous local walkthrough passed.
+- Added scripts/deploy-monster.ps1 (preview by default, seed off unless InitializeDatabase, preserve remote files, redact credentials) and scripts/verify-hosted-workflow.ps1 (creates synthetic records and delay). Updated README/DEPLOYMENT/hosting evidence.
+- Secrets remain ignored: publishSettings, SQL text, generated deployment web.config. No paid resources or upgrades were activated by this deployment.
