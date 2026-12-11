@@ -12,7 +12,7 @@ A maritime operations workspace for NVOCC teams: shipments, container inventory,
 - Owned/partner equipment with availability and maintenance controls.
 - Vessel creation, voyage scheduling, MapLibre sea routes and animated simulated positions.
 - Simulated ETA delays, affected-shipment history, rule evaluation and alert acknowledgement/resolution.
-- Responsive dark maritime interface, reactive forms, keyboard-aware dialogs, toasts and error/loading states.
+- Responsive light maritime interface, reactive forms, keyboard-aware shipment dialogs, toasts and error/loading states.
 - SQL Server migrations, unique active allocation constraints, rowversion concurrency, realistic synthetic seed data.
 
 ## Architecture

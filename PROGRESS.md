@@ -1,5 +1,16 @@
 # CargoFlow engineering handover
 
+## Latest context — 2026-12-12, Asia/Calcutta
+
+- Latest application release: `461008c16993315eb6c47ee130c9780feb782110` on `main`, pushed to the same GitHub repository and deployed to the existing MonsterASP.NET website. Footer-only correction restores mobile brand/credit text, horizontal desktop links, a two-column mobile link layout, improved text contrast, and the label “Vessel tracking”. Backend and database were not changed.
+- Production build passed; live HTML references `styles-GMRVBEQC.css` and `main-GPYXVI77.js`. GitHub remote SHA was verified after the push.
+- A broader QA pass began, then the user explicitly stopped feature-by-feature testing and limited the release to the footer. Do not claim a complete UI audit or production readiness. The completed backend run passed 20 tests, zero failures/skips, with real SQL Server after starting Docker; the earlier failed attempt was due to SQL Server being stopped.
+- Browser checks completed before scope reduction: footer desktop/mobile layout, menu/guide controls, customer creation/search, shipment validation/create/edit, voyage assignment and container allocation. QA used separate local database `CargoFlow_QA_20261211B` for mutations; hosted records were not changed. Local QA servers were stopped.
+- Deferred, NOT shipped: header New shipment does not open the form when already on the shipment route; mobile menu lacks the existing dialog keyboard handling; dashboard “live tracking” wording remains despite simulation. Proposed fixes are preserved in ignored `.tools/deferred-qa-fixes.patch` and require a new scoped request before applying. The patch also contains the footer label change already released, so review before reuse.
+- Canonical folder remains `C:\Users\Aditya\Desktop\Econship_Project - Copy`. Rename to `Econship_Project` was attempted but Windows denied it; user will rename later. Do not assume it has been renamed.
+- User requested a simple company submission explanation, explicitly outside GitHub. Final Word/PDF and link/message text files belong in `C:\Users\Aditya\Desktop\CargoFlow Submission`; generation/render intermediates are ignored under `artifacts/submission`. No Drive upload, sharing changes or company message has been requested or sent. The user is considering sharing a Google Drive folder.
+- `PROGRESS.md` is the project context/handover source; no separate context file existed. README styling description now reflects the deployed light UI. Submission documents must remain excluded from Git.
+
 ## Canonical local project and GitHub — 2026-12-11
 
 - User chose to keep `C:\Users\Aditya\Desktop\Econship_Project - Copy`, which contains the final deployed UI. Use this folder for future work.
@@ -18,7 +29,7 @@
 - All 33 shipment records in the API list response match the read-only pre-deployment snapshot exactly. No workflow mutations were used for verification. This is not a full database-row audit or a browser visual check.
 - Redacted deployment log and pre-deployment snapshot remain ignored under `.tools` and `artifacts`. Original project folder was not modified. UI source changes and deployment helper remain local; no Git commit or push was requested.
 
-Updated 2026-12-11 · Asia/Calcutta. Read this file and inspect Git before continuing.
+Updated 2026-12-12 · Asia/Calcutta. Read the latest context above and inspect Git before continuing. Older sections below retain historical verification details.
 
 ## Current state
 
@@ -26,9 +37,9 @@ Phases 1–4 implemented and locally verified. Phase 5: public HTTPS frontend/AP
 
 - Product: CargoFlow · cargoes&goods, complementary NVOCC operations platform, not ERP/carrier/billing replacement.
 - Source: https://github.com/adityadm05/CargoFlow (private).
-- Current branch: main. Last verified pushed deployment milestone: 4291419c87b2625ab4692c134e6922f02717ffb0. HTTPS verification milestone is being committed next.
+- Current branch: main. Latest verified application deployment: 461008c16993315eb6c47ee130c9780feb782110 (footer correction).
 - Public HTTPS URL: https://cargoesandgoods.runasp.net/. User-created Free website site116519 and SQL database db86837 are deployed and working. Support enabled SSL; certificate validation and HTTPS workflow passed. HTTP redirects with 307.
-- Local published app: http://127.0.0.1:5080 (API and Angular together).
+- Local API address when started: http://127.0.0.1:5080; Angular development server: http://127.0.0.1:4200. QA servers are currently stopped.
 
 ## Environment and stack
 
