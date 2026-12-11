@@ -2966,10 +2966,6 @@ router-outlet + * {
     font-size: 9px;
   }
 
-  .app-footer span:last-child {
-    display: none;
-  }
-
   .performance {
     padding: 20px;
   }
@@ -6741,6 +6737,7 @@ dd {
 }
 
 .footer-brand small {
+  display: block;
   color: #8fa9c2;
   font-size: 9.5px;
   letter-spacing: 0.03em;
@@ -6748,12 +6745,15 @@ dd {
 
 .footer-links {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 18px;
   justify-content: flex-end;
 }
 
 .footer-links a {
+  padding: 8px 10px;
+  min-height: 40px;
   color: #c6d8ea;
   font-size: 11px;
   font-weight: 650;
@@ -6772,7 +6772,7 @@ dd {
   margin-top: 2px;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #7f9ab4;
+  color: #a3bbd2;
   font-size: 9.5px;
 }
 
@@ -7274,7 +7274,9 @@ dd {
   }
 
   .footer-links {
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
   }
 
   .performance {
