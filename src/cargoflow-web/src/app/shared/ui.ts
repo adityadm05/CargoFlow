@@ -6,6 +6,12 @@ import { Component, input } from '@angular/core';
     [class.warn]="value() === 'Delayed' || value() === 'Warning' || value() === 'UnderMaintenance'"
     [class.danger]="value() === 'Critical' || value() === 'Cancelled'"
     [class.neutral]="value() === 'Draft' || value() === 'Unavailable'"
+    [class.info]="
+      value() === 'Booked' ||
+      value() === 'ContainerAllocated' ||
+      value() === 'Allocated' ||
+      value() === 'InTransit'
+    "
     >{{ label() }}</span
   >`,
 })

@@ -4,17 +4,17 @@ import { RouterLink } from '@angular/router';
 import { Api, Toasts, errorMessage } from '../../core/api';
 import { Alert, Page } from '../../models/models';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 @Component({
   selector: 'cf-alerts',
-  imports: [DatePipe, RouterLink, Loading, Status],
+  imports: [DatePipe, RouterLink, Loading, Status, Icon],
   template: `<div class="page-heading">
       <div>
-        <div class="eyebrow">EXCEPTION MANAGEMENT</div>
-        <h1>Stay one step ahead.</h1>
-        <p>Turn operational signals into coordinated action.</p>
+        <h1>Operational alerts</h1>
+        <p>Open exceptions raised by voyage and equipment rules.</p>
       </div>
       <button class="primary" (click)="evaluate()" [disabled]="busy()">
-        ↻ Evaluate operational rules
+        <cf-icon name="refresh" /> Evaluate rules
       </button>
     </div>
     <div class="tabs">
@@ -32,8 +32,9 @@ import { Loading, Status } from '../../shared/ui';
       <div class="alert-list">
         @for (a of d.items; track a.id) {
           <article class="panel alert-card">
-            <span class="alert-symbol" [class.critical]="a.severity === 'Critical'">!</span>
-            <div class="alert-body">
+            <span class="alert-symbol" [class.critical]="a.severity === 'Critical'"
+              ><cf-icon name="alert-triangle" /></span
+            >            <div class="alert-body">
               <div class="actions">
                 <cf-status [value]="a.severity" /><span class="muted">{{
                   a.createdAt | date: 'dd MMM yyyy, HH:mm'

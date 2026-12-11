@@ -1,22 +1,18 @@
-<div class="page-heading">
-  <div>
-    <div class="eyebrow">{{ analytics ? 'INTELLIGENCE' : 'OPERATIONS OVERVIEW' }}</div>
-    <h1>{{ analytics ? 'A clearer view of performance.' : 'Your cargo. In perspective.' }}</h1>
-    <p>
-      {{
-        analytics
-          ? 'Operational trends, equipment utilization and voyage reliability.'
-          : 'A connected view of shipments, equipment and the journeys in between.'
-      }}
-    </p>
+@if (analytics) {
+  <div class="page-heading">
+    <div>
+      <h1>Performance analytics</h1>
+      <p>Operational trends, equipment utilization and voyage reliability.</p>
+    </div>
+    <div class="actions">
+      <button (click)="load()" [disabled]="loading()">
+        <cf-icon name="refresh" /> Refresh</button
+      ><a class="button primary" routerLink="/shipments" [queryParams]="{ create: 1 }"
+        ><cf-icon name="plus" /> New shipment</a
+      >
+    </div>
   </div>
-  <div class="actions">
-    <button (click)="load()" [disabled]="loading()">↻ Refresh</button
-    ><a class="button primary" routerLink="/shipments" [queryParams]="{ create: 1 }"
-      >＋ New shipment</a
-    >
-  </div>
-</div>
+}
 @if (error()) {
   <div class="error-state">
     <h3>Operations data is unavailable</h3>
@@ -26,32 +22,85 @@
 } @else if (loading()) {
   <cf-loading />
 } @else if (data(); as d) {
+  @if (!analytics) {
+    <section class="hero">
+      <img
+        class="hero-photo"
+        src="images/hero-ship.jpg"
+        alt="A container ship moving through the harbour"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="hero-kicker"><i class="live-dot"></i> Live operations · {{ d.totalShipments }} shipments</span>
+        <h1>Every shipment, every voyage, one calm view.</h1>
+        <p>
+          Keep bookings, equipment and voyage health in sight, so small exceptions never become
+          expensive delays.
+        </p>
+        <div class="hero-actions">
+          <a class="button hero-primary" routerLink="/tracking"
+            >Open live tracking <cf-icon name="arrow-right"
+          /></a>
+          <button class="hero-secondary" (click)="load()" [disabled]="loading()">
+            <cf-icon name="refresh" /> Refresh data
+          </button>
+        </div>
+      </div>
+      @if (d.upcomingArrivals.length) {
+        <article class="hero-arrival">
+          <div class="hero-arrival-top">
+            <span class="live-dot"></span> Next arrival
+          </div>
+          @for (v of d.upcomingArrivals.slice(0, 1); track v.id) {
+            <strong>{{ v.vessel }}</strong>
+            <p>{{ v.origin }} <cf-icon name="arrow-right" /> {{ v.destination }}</p>
+            <div class="hero-arrival-meta">
+              <div>
+                <small>Estimated arrival</small>
+                <b>{{ v.eta | date: 'dd MMM, HH:mm' }}</b>
+              </div>
+              <div>
+                <small>Voyage</small>
+                <b>{{ v.reference }}</b>
+              </div>
+            </div>
+          }
+          <div class="hero-pulse">
+            <span><b>{{ d.activeVoyages }}</b> active voyages</span>
+            <span><b>{{ d.unresolvedAlerts }}</b> open alerts</span>
+          </div>
+        </article>
+      }
+    </section>
+  }
   <section class="kpi-grid">
-    <article class="kpi">
-      <div>Total shipments <span>▤</span></div>
+    <article class="kpi accent-teal">
+      <div>
+        Total shipments <span class="kpi-icon"><cf-icon name="shipments" /></span>
+      </div>
       <strong class="kpi-value"><cf-counter [value]="d.totalShipments" /></strong
-      ><small
-        ><b>{{ d.activeShipments }}</b> active across your network</small
-      >
+      ><small><b>{{ d.activeShipments }}</b> active across your network</small>
     </article>
-    <article class="kpi">
-      <div>Equipment available <span>▦</span></div>
+    <article class="kpi accent-slate">
+      <div>
+        Equipment available <span class="kpi-icon"><cf-icon name="containers" /></span>
+      </div>
       <strong class="kpi-value"><cf-counter [value]="d.containersAvailable" /></strong
-      ><small
-        ><b>{{ d.containersAllocated }}</b> containers allocated</small
-      >
+      ><small><b>{{ d.containersAllocated }}</b> containers allocated</small>
     </article>
-    <article class="kpi">
-      <div>Active voyages <span>⚓</span></div>
+    <article class="kpi accent-brass">
+      <div>
+        Active voyages <span class="kpi-icon"><cf-icon name="anchor" /></span>
+      </div>
       <strong class="kpi-value"><cf-counter [value]="d.activeVoyages" /></strong
       ><small>Connected across global trade lanes</small>
     </article>
     <article class="kpi attention">
-      <div>Needs attention <span>◷</span></div>
+      <div>
+        Needs attention <span class="kpi-icon"><cf-icon name="alerts" /></span>
+      </div>
       <strong class="kpi-value"><cf-counter [value]="d.unresolvedAlerts" /></strong
-      ><small
-        ><b>{{ d.delayedShipments }}</b> shipments currently delayed</small
-      >
+      ><small><b>{{ d.delayedShipments }}</b> shipments currently delayed</small>
     </article>
   </section>
   @if (!analytics) {
@@ -59,10 +108,10 @@
       <article class="panel network-panel">
         <div class="panel-heading">
           <div>
-            <h2>Across the oceans</h2>
-            <p>Your voyage network, at a glance</p>
+            <h2>Network map</h2>
+            <p>Planned routes and simulated vessel positions</p>
           </div>
-          <a routerLink="/tracking">Open tracking</a>
+          <a routerLink="/tracking">Open tracking <cf-icon name="arrow-up-right" /></a>
         </div>
         <cf-tracking-map [voyages]="d.voyages" (selected)="selected.set($event)" />
         <div class="map-bottom">
@@ -76,13 +125,15 @@
       <article class="panel alerts-preview">
         <div class="panel-heading">
           <h2>
-            Attention needed <span class="count">{{ d.unresolvedAlerts }}</span>
+            Open exceptions <span class="count">{{ d.unresolvedAlerts }}</span>
           </h2>
-          <a routerLink="/alerts">View all</a>
+          <a routerLink="/alerts">View all <cf-icon name="arrow-right" /></a>
         </div>
         @for (a of d.alerts; track a.id) {
           <a class="alert-preview" routerLink="/alerts"
-            ><span class="alert-symbol" [class.critical]="a.severity === 'Critical'">!</span>
+            ><span class="alert-symbol" [class.critical]="a.severity === 'Critical'"
+              ><cf-icon name="alert-triangle" /></span
+            >
             <div>
               <h3>{{ a.title }}</h3>
               <p>{{ a.description }}</p>
@@ -92,11 +143,11 @@
         } @empty {
           <div class="empty">All clear. No open alerts.</div>
         }
-        <div class="panel-foot">Stay ahead of operational exceptions.</div>
+        <div class="panel-foot">Raised automatically from voyage and equipment rules.</div>
       </article>
     </section>
   }
-  <section class="chart-grid">
+  <section class="chart-grid" [class.three]="analytics">
     <article class="panel">
       <div class="panel-heading">
         <div>
@@ -154,9 +205,9 @@
     <div class="panel-heading">
       <div>
         <h2>Recent shipments</h2>
-        <p>The latest movement in your operations</p>
+        <p>Latest bookings and their current status</p>
       </div>
-      <a routerLink="/shipments">All shipments</a>
+      <a routerLink="/shipments">All shipments <cf-icon name="arrow-right" /></a>
     </div>
     <div class="table-scroll">
       <table>
@@ -198,11 +249,11 @@
     <article class="panel">
       <div class="panel-heading">
         <h2>Upcoming arrivals</h2>
-        <a routerLink="/voyages">Voyage schedule</a>
+        <a routerLink="/voyages">Voyage schedule <cf-icon name="arrow-right" /></a>
       </div>
       @for (v of d.upcomingArrivals; track v.id) {
         <div class="arrival-row">
-          <span class="ship-tile">⚓</span>
+          <span class="ship-tile"><cf-icon name="ship" /></span>
           <div>
             <b>{{ v.vessel }}</b
             ><small>{{ v.origin }} → {{ v.destination }}</small>
@@ -215,7 +266,7 @@
       }
     </article>
     <article class="panel">
-      <div class="panel-heading"><h2>Operations journal</h2></div>
+      <div class="panel-heading"><h2>Recent activity</h2></div>
       <div class="mini-timeline">
         @for (a of d.recentActivity.slice(0, 4); track a.id) {
           <div>
@@ -239,7 +290,8 @@
       aria-label="Voyage details"
       (click)="$event.stopPropagation()"
     >
-      <button class="close" (click)="selected.set(null)" aria-label="Close">×</button
+      <button class="close" (click)="selected.set(null)" aria-label="Close">
+        <cf-icon name="close" /></button
       ><span class="eyebrow">SIMULATED VESSEL POSITION</span>
       <h2>{{ v.vessel }}</h2>
       <p>{{ v.reference }}</p>

@@ -5,25 +5,26 @@ import { RouterLink } from '@angular/router';
 import { Api, Toasts, errorMessage } from '../../core/api';
 import { Container, Page, Port } from '../../models/models';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 @Component({
   selector: 'cf-inventory',
-  imports: [DialogFocus, ReactiveFormsModule, RouterLink, Status, Loading],
+  imports: [DialogFocus, ReactiveFormsModule, RouterLink, Status, Loading, Icon],
   template: `
     <div class="page-heading">
       <div>
-        <div class="eyebrow">EQUIPMENT CONTROL</div>
-        <h1>Ready for the next journey.</h1>
-        <p>Owned and partner equipment, with a single source of availability.</p>
+        <h1>Container inventory</h1>
+        <p>Owned and partner containers across the network.</p>
       </div>
-      <button class="primary" (click)="showForm.set(true)">＋ Add container</button>
+      <button class="primary" (click)="showForm.set(true)"><cf-icon name="plus" /> Add container</button>
     </div>
     <form class="filters" [formGroup]="filters" (ngSubmit)="page = 1; load()">
-      <input
-        class="search-field"
-        formControlName="search"
-        placeholder="Search container number"
-        aria-label="Search containers"
-      /><select formControlName="status" aria-label="Container status">
+      <label class="search-field"
+        ><cf-icon name="search" /><input
+          formControlName="search"
+          placeholder="Search container number"
+          aria-label="Search containers"
+      /></label>
+      <select formControlName="status" aria-label="Container status">
         <option value="">All statuses</option>
         @for (s of statuses; track s) {
           <option [value]="s">{{ s }}</option>
@@ -123,7 +124,9 @@ import { Loading, Status } from '../../shared/ui';
           aria-label="Add container"
           (click)="$event.stopPropagation()"
         >
-          <button class="close" (click)="showForm.set(false)" aria-label="Close">×</button>
+          <button class="close" (click)="showForm.set(false)" aria-label="Close">
+            <cf-icon name="close" />
+          </button>
           <h2>Add equipment</h2>
           <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
             <label class="full"

@@ -1,15 +1,13 @@
 <div class="page-heading">
   <div>
-    <div class="eyebrow">SHIPMENT OPERATIONS</div>
-    <h1>Every shipment, accounted for.</h1>
-    <p>Coordinate bookings, equipment and the next milestone.</p>
+    <h1>Shipments</h1>
+    <p>Bookings, cargo and equipment in one register.</p>
   </div>
-  <button class="primary" (click)="newShipment()">＋ New shipment</button>
+  <button class="primary" (click)="newShipment()"><cf-icon name="plus" /> New shipment</button>
 </div>
 <form class="filters" [formGroup]="filters" (ngSubmit)="load(true)">
   <label class="search-field"
-    ><span>⌕</span
-    ><input
+    ><cf-icon name="search" /><input
       formControlName="search"
       placeholder="Search reference, cargo or customer"
       aria-label="Search shipments" /></label
@@ -101,7 +99,8 @@
       aria-labelledby="shipment-title"
       (click)="$event.stopPropagation()"
     >
-      <button class="close" (click)="detail.set(null)" aria-label="Close shipment">×</button
+      <button class="close" (click)="detail.set(null)" aria-label="Close shipment">
+        <cf-icon name="close" /></button
       ><span class="eyebrow">SHIPMENT DETAILS</span>
       <h2 id="shipment-title">{{ d.shipment.reference }}</h2>
       <cf-status [value]="d.shipment.status" />
@@ -132,9 +131,11 @@
       <section class="drawer-section">
         <h3>Voyage assignment</h3>
         @if (d.shipment.voyage) {
-          <p class="teal-text">
-            {{ d.shipment.voyage }}
-            <a routerLink="/tracking" [queryParams]="{voyage:d.shipment.voyageId}" (click)="detail.set(null)">View tracking</a>
+          <p class="voyage-line">
+            <span>{{ d.shipment.voyage }}</span>
+            <a routerLink="/tracking" [queryParams]="{ voyage: d.shipment.voyageId }" (click)="detail.set(null)"
+              >View tracking <cf-icon name="arrow-up-right"
+            /></a>
           </p>
         }
         @if (d.shipment.status === 'Draft' || d.shipment.status === 'Booked') {
@@ -173,7 +174,7 @@
         </h3>
         @for (c of d.containers; track c.id) {
           <div class="equipment-item">
-            <span class="ship-tile">▦</span>
+            <span class="ship-tile"><cf-icon name="containers" /></span>
             <div>
               <b>{{ c.number }}</b
               ><small>{{ c.type }} · {{ c.ownership }}</small>
@@ -247,7 +248,8 @@
       aria-labelledby="form-title"
       (click)="$event.stopPropagation()"
     >
-      <button class="close" (click)="formOpen.set(false)" aria-label="Close form">×</button
+      <button class="close" (click)="formOpen.set(false)" aria-label="Close form">
+        <cf-icon name="close" /></button
       ><span class="eyebrow">NEW JOURNEY</span>
       <h2 id="form-title">{{ editing() ? 'Edit shipment' : 'Create a shipment' }}</h2>
       <p class="muted">Start with the cargo. Assign a voyage and equipment next.</p>

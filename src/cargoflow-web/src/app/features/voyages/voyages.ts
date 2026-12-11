@@ -6,18 +6,20 @@ import { RouterLink } from '@angular/router';
 import { Api, Toasts, errorMessage } from '../../core/api';
 import { Port, Vessel, Voyage } from '../../models/models';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 @Component({
   selector: 'cf-voyages',
-  imports: [DialogFocus, DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, Loading, Status],
+  imports: [DialogFocus, DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, Loading, Status, Icon],
   template: `<div class="page-heading">
       <div>
-        <div class="eyebrow">FLEET & SCHEDULES</div>
-        <h1>Connect ports. Keep moving.</h1>
-        <p>Vessels and voyages that power your shipment network.</p>
+        <h1>Fleet and schedules</h1>
+        <p>Vessel capacity, status and scheduled voyages.</p>
       </div>
       <div class="actions">
-        <button (click)="modal.set('vessel')">＋ Add vessel</button
-        ><button class="primary" (click)="modal.set('voyage')">＋ Schedule voyage</button>
+        <button (click)="modal.set('vessel')"><cf-icon name="plus" /> Add vessel</button
+        ><button class="primary" (click)="modal.set('voyage')">
+          <cf-icon name="plus" /> Schedule voyage
+        </button>
       </div>
     </div>
     @if (error()) {
@@ -25,18 +27,29 @@ import { Loading, Status } from '../../shared/ui';
     } @else if (loading()) {
       <cf-loading />
     } @else {
-      <div class="fleet-grid">
+      <section class="panel fleet-roster">
+        <div class="panel-heading">
+          <div>
+            <h2>Fleet <span class="count">{{ vessels().length }}</span></h2>
+            <p>Vessel capacity and current status</p>
+          </div>
+        </div>
+        <div class="fleet-columns" aria-hidden="true">
+          <span></span><span>Vessel</span><span>Capacity</span><span>Status</span>
+        </div>
         @for (v of vessels(); track v.id) {
-          <article class="panel fleet-card">
-            <span class="ship-tile">⚓</span>
-            <h2>{{ v.name }}</h2>
-            <p class="muted">{{ v.reference }}</p>
-            <div>
-              <b>{{ v.capacityTeu | number }} TEU</b><cf-status [value]="v.status" />
+          <div class="fleet-row">
+            <span class="fleet-ship"><cf-icon name="ship" /></span>
+            <div class="fleet-name">
+              <b>{{ v.name }}</b><small>{{ v.reference }}</small>
             </div>
-          </article>
+            <span class="fleet-teu">{{ v.capacityTeu | number }} <small>TEU</small></span>
+            <cf-status [value]="v.status" />
+          </div>
+        } @empty {
+          <div class="empty">Add your first vessel.</div>
         }
-      </div>
+      </section>
       <section class="panel">
         <div class="panel-heading">
           <h2>
@@ -87,7 +100,9 @@ import { Loading, Status } from '../../shared/ui';
           aria-label="Fleet form"
           (click)="$event.stopPropagation()"
         >
-          <button class="close" (click)="modal.set('')" aria-label="Close">×</button>
+          <button class="close" (click)="modal.set('')" aria-label="Close">
+            <cf-icon name="close" />
+          </button>
           <h2>{{ modal() === 'vessel' ? 'Add a vessel' : 'Schedule a voyage' }}</h2>
           @if (modal() === 'vessel') {
             <form class="form-grid" [formGroup]="vesselForm" (ngSubmit)="saveVessel()">

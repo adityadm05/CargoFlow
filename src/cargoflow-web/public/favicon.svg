@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d1825"/><g fill="none" stroke="#53d9be" stroke-width="5" stroke-linecap="round"><path d="M13 23q9-13 19-3t19-3M13 35q9-13 19-3t19-3M13 47q9-13 19-3t19-3"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ocean" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b8bff" />
+      <stop offset="1" stop-color="#0b45ad" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#ocean)" />
+  <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round">
+    <path d="M13 23q9-12 19-3t19-3" />
+    <path d="M13 34q9-12 19-3t19-3" />
+    <path d="M13 45q9-12 19-3t19-3" />
+  </g>
+  <circle cx="49" cy="15" r="3.5" fill="#9fd0ff" />
+</svg>

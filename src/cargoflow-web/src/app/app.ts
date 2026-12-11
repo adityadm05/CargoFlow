@@ -3,10 +3,11 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Toasts } from './core/api';
+import { Icon } from './shared/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [DialogFocus, RouterOutlet, RouterLink, RouterLinkActive, DatePipe],
+  imports: [DialogFocus, RouterOutlet, RouterLink, RouterLinkActive, DatePipe, Icon],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -15,14 +16,24 @@ export class App {
   readonly menu = signal(false);
   readonly guide = signal(false);
   readonly today = new Date();
-  readonly links = [
-    { path: '/', icon: '◫', label: 'Overview', exact: true },
-    { path: '/shipments', icon: '▤', label: 'Shipments', exact: false },
-    { path: '/containers', icon: '▦', label: 'Containers', exact: false },
-    { path: '/voyages', icon: '⚓', label: 'Vessels & voyages', exact: false },
-    { path: '/tracking', icon: '◎', label: 'Vessel tracking', exact: false },
-    { path: '/alerts', icon: '♧', label: 'Operational alerts', exact: false },
-    { path: '/analytics', icon: '▥', label: 'Analytics', exact: false },
-    { path: '/customers', icon: '◉', label: 'Customers', exact: false },
+  readonly navGroups = [
+    {
+      label: 'Operations',
+      links: [
+        { path: '/', icon: 'overview', label: 'Overview', exact: true },
+        { path: '/shipments', icon: 'shipments', label: 'Shipments', exact: false },
+        { path: '/containers', icon: 'containers', label: 'Containers', exact: false },
+        { path: '/voyages', icon: 'vessels', label: 'Vessels', exact: false },
+        { path: '/tracking', icon: 'tracking', label: 'Tracking', exact: false },
+        { path: '/alerts', icon: 'alerts', label: 'Alerts', exact: false },
+      ],
+    },
+    {
+      label: 'Manage',
+      links: [
+        { path: '/analytics', icon: 'analytics', label: 'Analytics', exact: false },
+        { path: '/customers', icon: 'customers', label: 'Customers', exact: false },
+      ],
+    },
   ];
 }

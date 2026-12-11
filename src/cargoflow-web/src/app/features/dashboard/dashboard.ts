@@ -8,10 +8,11 @@ import { Dashboard, Voyage } from '../../models/models';
 import { Chart } from '../../shared/chart';
 import { TrackingMap } from '../../shared/tracking-map';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 import { gsap } from 'gsap';
 @Component({
   selector: 'cf-dashboard',
-  imports: [Counter,DialogFocus, DatePipe, DecimalPipe, RouterLink, Chart, TrackingMap, Loading, Status],
+  imports: [Counter, DialogFocus, DatePipe, DecimalPipe, RouterLink, Chart, TrackingMap, Loading, Status, Icon],
   templateUrl: './dashboard.html',
 })
 export class DashboardPage implements OnInit {
@@ -48,20 +49,48 @@ export class DashboardPage implements OnInit {
   activity() {
     return {
       tooltip: { trigger: 'axis' },
-      grid: { left: 34, right: 12, top: 25, bottom: 30 },
+      legend: {
+        bottom: 0,
+        left: 0,
+        icon: 'circle',
+        itemWidth: 7,
+        itemHeight: 7,
+        itemGap: 18,
+        textStyle: { color: '#5d7289', fontSize: 10 },
+      },
+      grid: { left: 34, right: 12, top: 20, bottom: 48 },
       xAxis: {
         type: 'category',
         data: this.data()?.shipmentActivity.map((x) => x.label),
-        axisLine: { lineStyle: { color: '#26394b' } },
+        axisLine: { lineStyle: { color: '#e1e9f3' } },
         axisTick: { show: false },
+        axisLabel: { color: '#72869b', fontSize: 10 },
       },
-      yAxis: { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#1e3041' } } },
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        axisLabel: { color: '#72869b', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#edf3f9' } },
+      },
       series: [
         {
           name: 'Shipments',
           type: 'bar',
-          barWidth: 18,
-          itemStyle: { borderRadius: [4, 4, 0, 0] },
+          barWidth: 20,
+          itemStyle: {
+            borderRadius: [6, 6, 0, 0],
+            color: {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 0,
+              y2: 1,
+              colorStops: [
+                { offset: 0, color: '#6ea8ff' },
+                { offset: 1, color: '#1d67f0' },
+              ],
+            },
+          },
           data: this.data()?.shipmentActivity.map((x) => x.value),
         },
         {
@@ -69,7 +98,10 @@ export class DashboardPage implements OnInit {
           type: 'line',
           smooth: true,
           data: this.data()?.shipmentActivity.map((x) => x.delayed),
-          itemStyle: { color: '#e8ae68' },
+          itemStyle: { color: '#f59e0b' },
+          lineStyle: { color: '#f59e0b', width: 2.5 },
+          symbol: 'circle',
+          symbolSize: 6,
         },
       ],
     };
@@ -77,14 +109,20 @@ export class DashboardPage implements OnInit {
   utilization() {
     return {
       tooltip: { trigger: 'item' },
-      legend: { bottom: 0, textStyle: { color: '#8fa4b9' }, itemWidth: 8, itemHeight: 8 },
+      legend: {
+        bottom: 0,
+        icon: 'circle',
+        itemWidth: 7,
+        itemHeight: 7,
+        textStyle: { color: '#5d7289', fontSize: 10 },
+      },
       series: [
         {
           type: 'pie',
           radius: ['52%', '75%'],
           center: ['50%', '43%'],
           label: { show: false },
-          itemStyle: { borderColor: '#101d2b', borderWidth: 5 },
+          itemStyle: { borderColor: '#ffffff', borderWidth: 5 },
           data: this.data()?.containerUtilization,
         },
       ],
@@ -93,13 +131,20 @@ export class DashboardPage implements OnInit {
   statuses() {
     return {
       tooltip: { trigger: 'item' },
-      legend: { bottom: 0, textStyle: { color: '#8fa4b9' } },
+      legend: {
+        bottom: 0,
+        icon: 'circle',
+        itemWidth: 7,
+        itemHeight: 7,
+        textStyle: { color: '#5d7289', fontSize: 10 },
+      },
       series: [
         {
           type: 'pie',
           radius: ['42%', '66%'],
           center: ['50%', '40%'],
           label: { show: false },
+          itemStyle: { borderColor: '#ffffff', borderWidth: 4 },
           data: this.data()?.statusDistribution,
         },
       ],

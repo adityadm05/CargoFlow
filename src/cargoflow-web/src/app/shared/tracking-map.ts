@@ -46,7 +46,7 @@ export class TrackingMap implements AfterViewInit, OnChanges, OnDestroy {
         maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
         this.map = new maplibregl.Map({
           container: this.host.nativeElement,
-          style: 'https://tiles.openfreemap.org/styles/dark',
+          style: 'https://tiles.openfreemap.org/styles/positron',
           center: [52, 26],
           zoom: 1.8,
           minZoom: 1,
@@ -97,9 +97,9 @@ export class TrackingMap implements AfterViewInit, OnChanges, OnDestroy {
         type: 'line',
         source: 'routes',
         paint: {
-          'line-color': '#4dd9bf',
-          'line-width': 1.5,
-          'line-opacity': 0.55,
+          'line-color': '#1d67f0',
+          'line-width': 1.4,
+          'line-opacity': 0.38,
           'line-dasharray': [3, 3],
         },
       });
@@ -111,7 +111,7 @@ export class TrackingMap implements AfterViewInit, OnChanges, OnDestroy {
         id: 'progress',
         type: 'line',
         source: 'progress',
-        paint: { 'line-color': '#7de8d3', 'line-width': 2.5 },
+        paint: { 'line-color': '#0b45ad', 'line-width': 2.8 },
       });
     }
     const ports = new Map<string, number[]>();
@@ -135,7 +135,8 @@ export class TrackingMap implements AfterViewInit, OnChanges, OnDestroy {
         el.className = 'vessel-marker';
         el.title = `${v.vessel} · ${v.reference} · simulated`;
         el.setAttribute('aria-label', el.title);
-        el.textContent = '◈';
+        el.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l1.4 4h13.2L20 15z"/><path d="M12 4v11"/><path d="M12 5l4 4h-8z"/><path d="M3 15h18"/></svg>';
         el.onclick = () => this.zone.run(() => this.selected.emit(v));
         const marker = new maplibregl.Marker({ element: el })
           .setLngLat(v.position as [number, number])

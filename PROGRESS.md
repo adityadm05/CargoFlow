@@ -1,5 +1,15 @@
 # CargoFlow engineering handover
 
+## UI-only deployment — 2026-12-11
+
+- Compared the original `Econship_Project` against this copy: all 22 backend files, migrations, models, seed data, API contracts, tests, and saved database connection settings match. Source comparison: 65 identical files, 17 changed frontend files, 7 added frontend assets/component files, none missing.
+- User explicitly requested publishing the redesigned UI to the same MonsterASP.NET website. Angular production build passed.
+- Added `scripts/deploy-monster-ui.ps1`: preview by default; `-Apply` uploads only the built Angular browser directory to existing `site116519/wwwroot`, preserving unknown remote files. No backend binaries, server web.config, database configuration, migrations, or seeding are part of this upload.
+- Preview and upload succeeded: 22 additions, 3 updates, zero deletions, 3,224,389 bytes. Existing HTTPS website remains https://cargoesandgoods.runasp.net/.
+- Certificate-validated HTTP checks passed for health, dashboard, analytics, voyages, customers, containers, alerts, and shipment/tracking/analytics deep links. All 31 hosted static assets match local production-build SHA-256 hashes.
+- All 33 shipment records in the API list response match the read-only pre-deployment snapshot exactly. No workflow mutations were used for verification. This is not a full database-row audit or a browser visual check.
+- Redacted deployment log and pre-deployment snapshot remain ignored under `.tools` and `artifacts`. Original project folder was not modified. UI source changes and deployment helper remain local; no Git commit or push was requested.
+
 Updated 2026-12-11 · Asia/Calcutta. Read this file and inspect Git before continuing.
 
 ## Current state
@@ -114,3 +124,6 @@ Commit 4291419c87b2625ab4692c134e6922f02717ffb0 on main pushed successfully; git
 Support ticket 12557 confirmed SSL enabled. Certificate-validated HTTPS returned 200 for root, shipment/tracking deep links, health, dashboard, analytics, runtime config and map worker. Full hosted-workflow script passed over HTTPS: CF-C92D139B22 creation, voyage assignment, allocation, duplicate 409, exact +12h ETA adjustment, voyage alert acknowledgement/resolution, timeline and route/position data. An IIS HTTPS redirect was deployed in web.config (307 preserves request methods; fixed canonical hostname, query/path preservation, ACME challenge exclusion). Verified HTTP /shipments?status=Draft redirects to the matching HTTPS URL. Shipment allocation and six timeline events persisted across this configuration recycle with seeding disabled. Browser tool still fails before initialization; requested user's dashboard and tracking visual check. Exact traffic/idle limits remain unspecified in support reply.
 
 User confirmed: dashboard and tracking map both work on the public HTTPS website. Public launch acceptance is complete for the synthetic evaluator demo. Numeric traffic/idle quotas remain an operational documentation limitation, not a failed functional check.
+
+## Verified HTTPS launch push
+Commit 4ae6fdd87f797b8097fe5601d1e9840a64e96023 on main pushed successfully and git ls-remote confirmed the same SHA on origin/main. Initial push failed on transient GitHub DNS; retry after DNS resolution succeeded. Public HTTPS app/API/SQL, full workflow, restart persistence and user-confirmed dashboard/map satisfy functional demo launch acceptance. No launch-blocking task remains. Exact provider traffic/idle limits remain undocumented by support. This post-push entry is local handover memory for the next documentation update.

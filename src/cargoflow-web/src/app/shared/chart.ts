@@ -43,8 +43,17 @@ export class Chart implements AfterViewInit, OnChanges, OnDestroy {
     this.chart?.setOption(
       {
         backgroundColor: 'transparent',
-        color: ['#4dd9bf', '#4e9bdf', '#e8ae68', '#e56f76', '#73869b'],
-        textStyle: { color: '#8fa4b9', fontFamily: 'Inter, Segoe UI, sans-serif' },
+        color: ['#1d67f0', '#60a5fa', '#0ea5e9', '#f59e0b', '#e5484d', '#94a3b8'],
+        textStyle: { color: '#5d7289', fontFamily: 'Manrope, Segoe UI, sans-serif' },
+        tooltip: {
+          backgroundColor: '#ffffff',
+          borderColor: '#e1e9f3',
+          borderWidth: 1,
+          padding: [10, 12],
+          textStyle: { color: '#0a2038', fontFamily: 'Manrope, Segoe UI, sans-serif' },
+          extraCssText:
+            'box-shadow: 0 16px 36px rgba(10,32,56,.14); border-radius: 12px; font-size: 12px;',
+        },
         ...this.option(),
       },
       true,

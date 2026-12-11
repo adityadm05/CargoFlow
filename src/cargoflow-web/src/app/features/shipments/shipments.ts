@@ -14,9 +14,10 @@ import {
   Voyage,
 } from '../../models/models';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 @Component({
   selector: 'cf-shipments',
-  imports: [DialogFocus, DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, Loading, Status],
+  imports: [DialogFocus, DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, Loading, Status, Icon],
   templateUrl: './shipments.html',
 })
 export class ShipmentsPage implements OnInit {

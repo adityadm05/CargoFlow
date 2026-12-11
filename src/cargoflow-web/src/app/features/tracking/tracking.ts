@@ -6,20 +6,20 @@ import { Api, Toasts, errorMessage } from '../../core/api';
 import { Voyage } from '../../models/models';
 import { TrackingMap } from '../../shared/tracking-map';
 import { Loading, Status } from '../../shared/ui';
+import { Icon } from '../../shared/icon';
 @Component({
   selector: 'cf-tracking',
-  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TrackingMap, Loading, Status],
+  imports: [DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TrackingMap, Loading, Status, Icon],
   template: `
     <div class="page-heading">
       <div>
-        <div class="eyebrow">GLOBAL VOYAGE NETWORK</div>
-        <h1>Follow the journey.</h1>
-        <p>Explore planned sea routes, estimated arrivals and simulated vessel positions.</p>
+        <h1>Vessel tracking</h1>
+        <p>Planned sea routes, estimated arrivals and simulated positions.</p>
       </div>
-      <button (click)="load()">↻ Refresh positions</button>
+      <button (click)="load()"><cf-icon name="refresh" /> Refresh positions</button>
     </div>
     <div class="simulation-banner">
-      <b>DEMO / SIMULATED TRACKING</b
+      <b><cf-icon name="alert-triangle" /> Demo / simulated tracking</b
       ><span
         >Positions are calculated from voyage schedules. This is not live AIS or carrier data.</span
       >
@@ -92,7 +92,7 @@ import { Loading, Status } from '../../shared/ui';
               [class.selected]="selected()?.id === v.id"
               (click)="selected.set(v)"
             >
-              <span class="ship-tile">⚓</span><b>{{ v.vessel }}</b
+              <span class="ship-tile"><cf-icon name="ship" /></span><b>{{ v.vessel }}</b
               ><small>{{ v.reference }}</small>
               <p>{{ v.origin }} → {{ v.destination }}</p>
               <cf-status [value]="v.status" />
