@@ -1,5 +1,13 @@
 # CargoFlow engineering handover
 
+## Canonical local project and GitHub — 2026-12-11
+
+- User chose to keep `C:\Users\Aditya\Desktop\Econship_Project - Copy`, which contains the final deployed UI. Use this folder for future work.
+- Original `C:\Users\Aditya\Desktop\Econship_Project` was moved to the Windows Recycle Bin at the user's request. Confirmed original path absent and retained path present.
+- Pre-removal audit: no original-only reachable Git commits or stashes; 269 non-generated project/deployment files compared, 251 identical, no original-only files. Differences were the updated UI and handover notes. Dependency/build caches and installed SDK/Web Deploy binaries were excluded; deployment inputs and saved artifacts were checked.
+- User explicitly authorized committing and pushing final UI/deployment updates. Commit `2d901353dbadf664a439ef49e7773265d2f341e5` pushed to `main`; remote SHA verified. Origin remains `https://github.com/adityadm05/CargoFlow.git`, with local `main` tracking `origin/main`.
+- Website and SQL deployment are unchanged by local folder removal. Credentials and audit artifacts remain ignored.
+
 ## UI-only deployment — 2026-12-11
 
 - Compared the original `Econship_Project` against this copy: all 22 backend files, migrations, models, seed data, API contracts, tests, and saved database connection settings match. Source comparison: 65 identical files, 17 changed frontend files, 7 added frontend assets/component files, none missing.
